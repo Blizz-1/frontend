@@ -249,6 +249,30 @@ export function PositionsWorkspace({
         value={bundle.profile.vault.address}
         link
       />
+      {outputRoutes.length > 0 && (
+        <div className="route-comparison" aria-label="Pinned redemption routes">
+          <small>Pinned redemption routes (read-only)</small>
+          <ul>
+            {outputRoutes.map((b) => {
+              const settlementToken = b.tokens.find(
+                (token) => token.address === b.profile.settlement,
+              );
+              const directConversions = b.tokens.filter(
+                (token) => token.address !== b.profile.settlement,
+              ).length;
+              return (
+                <li key={b.epoch}>
+                  <span>{settlementToken?.symbol ?? b.profile.settlement}</span>
+                  {" · "}
+                  <span>{directConversions} direct conversions</span>
+                  {" · "}
+                  <span>{b.vaultName}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </section>
   ) : undefined;
   // Only selection/navigation uses this recent snapshot. Quotes, preparation and
