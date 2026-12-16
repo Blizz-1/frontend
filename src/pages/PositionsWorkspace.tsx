@@ -236,10 +236,20 @@ export function PositionsWorkspace({
           <small>{t("positions.output_note")}</small>
         </label>
       </div>
-      {positions && !positions.positions.length && mode === "exit" && (
+      {mode === "exit" && !held && (error || positions) && (
         <div className="position-empty">
-          <p>{t("positions.empty")}</p>
-          <button className="button secondary" disabled={locked} onClick={() => setMode("deposit")}>
+          <p>
+            {error
+              ? "Position read unavailable for the requested vault."
+              : positions && !positions.positions.length
+                ? t("positions.empty")
+                : "No shares held in the requested vault for the current account."}
+          </p>
+          <button
+            className="button secondary"
+            disabled={locked}
+            onClick={() => setMode("deposit")}
+          >
             {t("positions.start_deposit")}
           </button>
         </div>
