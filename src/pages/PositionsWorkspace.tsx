@@ -148,6 +148,15 @@ export function PositionsWorkspace({
         </button>
       </div>
       <ErrorNotice error={error} />
+      {Boolean(error) && (
+        <button
+          className="button secondary"
+          disabled={locked || loading}
+          onClick={() => void refresh()}
+        >
+          Retry position load
+        </button>
+      )}
       {loading && !positions && <Busy label={t("positions.loading")} />}
       <div className="vault-selectors">
         <label>
